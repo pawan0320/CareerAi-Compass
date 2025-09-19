@@ -1,1 +1,10 @@
-// Flows will be imported for their side effects in this file.
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/simulate-career-impact.ts';
+import '@/ai/flows/predict-placement-readiness.ts';
+import '@/ai/flows/generate-resume.ts';
+import '@/ai/flows/recommend-internships-certs.ts';
+import '@/ai/flows/generate-job-role-preview.ts';
+import '@/ai/flows/match-job-roles.ts';
+import '@/ai/flows/summarize-job-postings.ts';
