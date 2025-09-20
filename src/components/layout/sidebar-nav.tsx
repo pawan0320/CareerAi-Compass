@@ -17,6 +17,7 @@ import {
   ClipboardCheck,
   GraduationCap,
   Briefcase,
+  GalleryVertical,
 } from 'lucide-react';
 import {
   Tooltip,
@@ -33,6 +34,7 @@ const navItems = [
   { href: '/career-tools', icon: Briefcase, label: 'Career Tools' },
   { href: '/day-in-the-life', icon: Sparkles, label: 'Day in the Life' },
   { href: '/placement-predictor', icon: ClipboardCheck, label: 'Readiness Predictor' },
+  { href: '/project-showcase', icon: GalleryVertical, label: 'Project Showcase' },
 ];
 
 export function SidebarNav({ isCollapsed = false }: { isCollapsed?: boolean }) {
@@ -50,7 +52,7 @@ export function SidebarNav({ isCollapsed = false }: { isCollapsed?: boolean }) {
         <div className="flex-1">
           <nav className={cn('grid items-start px-2 text-sm font-medium lg:px-4', isCollapsed && "px-2")}>
             {navItems.map((item) => {
-              const isActive = pathname === item.href;
+              const isActive = pathname.startsWith(item.href);
               const linkContent = (
                 <>
                   <item.icon className="h-5 w-5" />
@@ -92,6 +94,7 @@ export function SidebarNav({ isCollapsed = false }: { isCollapsed?: boolean }) {
               { href: '/settings', icon: Settings, label: 'Settings' },
               { href: '/support', icon: LifeBuoy, label: 'Support' },
             ].map((item) => {
+                const isActive = pathname.startsWith(item.href);
                 const linkContent = (
                   <>
                     <item.icon className="h-5 w-5" />
@@ -99,7 +102,10 @@ export function SidebarNav({ isCollapsed = false }: { isCollapsed?: boolean }) {
                   </>
                 );
                 const linkClasses = cn(
-                  'flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary',
+                  'flex items-center gap-3 rounded-lg px-3 py-2 transition-all',
+                  isActive
+                    ? 'bg-muted text-primary'
+                    : 'text-muted-foreground hover:text-primary',
                   isCollapsed && 'justify-center'
                 );
 
