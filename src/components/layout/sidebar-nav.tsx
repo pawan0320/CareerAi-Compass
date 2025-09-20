@@ -16,6 +16,7 @@ import {
   Sparkles,
   ClipboardCheck,
   GraduationCap,
+  Briefcase,
 } from 'lucide-react';
 import {
   Tooltip,
@@ -29,8 +30,7 @@ const navItems = [
   { href: '/academic-advisor', icon: GraduationCap, label: 'Academic Advisor' },
   { href: '/career-twin', icon: Bot, label: 'Career Twin' },
   { href: '/resume-builder', icon: FileText, label: 'Resume Generator' },
-  { href: '/job-matcher', icon: GitMerge, label: 'Job Matcher' },
-  { href: '/recommendations', icon: Award, label: 'Recommendations' },
+  { href: '/career-tools', icon: Briefcase, label: 'Career Tools' },
   { href: '/day-in-the-life', icon: Sparkles, label: 'Day in the Life' },
   { href: '/placement-predictor', icon: ClipboardCheck, label: 'Readiness Predictor' },
 ];

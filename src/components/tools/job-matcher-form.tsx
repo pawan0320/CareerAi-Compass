@@ -60,7 +60,7 @@ export function JobMatcherForm() {
 
   return (
     <div className="space-y-6">
-      <Card>
+      <Card className="border-0 shadow-none">
         <CardHeader>
           <CardTitle>Job Fit Score Calculator</CardTitle>
           <CardDescription>

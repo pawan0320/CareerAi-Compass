@@ -62,7 +62,7 @@ export function RecommendationsForm() {
 
   return (
     <div className="space-y-6">
-      <Card>
+      <Card className="border-0 shadow-none">
         <CardHeader>
           <CardTitle>Internship & Certification Recommendations</CardTitle>
           <CardDescription>
