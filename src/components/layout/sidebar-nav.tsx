@@ -28,7 +28,7 @@ const navItems = [
   { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
   { href: '/academic-advisor', icon: GraduationCap, label: 'Academic Advisor' },
   { href: '/career-twin', icon: Bot, label: 'Career Twin' },
-  { href: '/resume-builder', icon: FileText, label: 'Resume Builder' },
+  { href: '/resume-builder', icon: FileText, label: 'Resume Generator' },
   { href: '/job-matcher', icon: GitMerge, label: 'Job Matcher' },
   { href: '/recommendations', icon: Award, label: 'Recommendations' },
   { href: '/day-in-the-life', icon: Sparkles, label: 'Day in the Life' },

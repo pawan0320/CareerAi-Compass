@@ -72,7 +72,7 @@ export function ResumeBuilderForm() {
     <div className="space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle>AI-Powered Resume Builder</CardTitle>
+          <CardTitle>AI-Powered Resume Generator</CardTitle>
           <CardDescription>
             Generate a tailored resume based on your verified certifications, projects, and skills.
           </CardDescription>
