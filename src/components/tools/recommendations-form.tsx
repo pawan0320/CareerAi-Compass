@@ -21,9 +21,10 @@ import { Loader2, Sparkles, ExternalLink } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { FormResultDisplay } from './form-result-display';
 import Link from 'next/link';
+import { Input } from '../ui/input';
 
 const formSchema = z.object({
-  resumeText: z.string().min(50, { message: 'Please paste your resume content.' }),
+  resumeText: z.any().refine(file => file?.length == 1, 'File is required.'),
   careerGoals: z.string().min(10, { message: 'Please describe your career goals.' }),
   currentSkillGaps: z.string().min(5, { message: 'Please list your known skill gaps.' }),
 });
@@ -36,28 +37,62 @@ export function RecommendationsForm() {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      resumeText: '',
+      resumeText: undefined,
       careerGoals: '',
       currentSkillGaps: '',
     },
   });
+  
+  const resumeRef = form.register("resumeText");
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true);
     setResult(null);
-    try {
-      const response = await recommendInternshipsCerts(values);
-      setResult(response);
-    } catch (error) {
+    
+    const file = values.resumeText[0];
+    const reader = new FileReader();
+
+    reader.onload = async (e) => {
+      const resumeText = e.target?.result as string;
+      if (!resumeText) {
+        toast({
+          variant: 'destructive',
+          title: 'Error',
+          description: 'Could not read the resume file.',
+        });
+        setIsLoading(false);
+        return;
+      }
+
+      try {
+        const response = await recommendInternshipsCerts({
+          resumeText: resumeText,
+          careerGoals: values.careerGoals,
+          currentSkillGaps: values.currentSkillGaps,
+        });
+        setResult(response);
+      } catch (error) {
+        toast({
+          variant: 'destructive',
+          title: 'Error',
+          description: 'Failed to get recommendations. Please try again.',
+        });
+        console.error(error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    reader.onerror = () => {
       toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: 'Failed to get recommendations. Please try again.',
-      });
-      console.error(error);
-    } finally {
+         variant: 'destructive',
+         title: 'Error',
+         description: 'Failed to read file.',
+       });
       setIsLoading(false);
-    }
+   }
+
+   reader.readAsText(file);
   }
 
   return (
@@ -79,8 +114,9 @@ export function RecommendationsForm() {
                   <FormItem>
                     <FormLabel>Your Resume</FormLabel>
                     <FormControl>
-                      <Textarea placeholder="Paste your full resume text here..." {...field} rows={8} />
+                      <Input type="file" {...resumeRef} />
                     </FormControl>
+                    <FormDescription>Upload your resume file (e.g., .txt).</FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}

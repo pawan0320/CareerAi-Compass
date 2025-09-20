@@ -21,9 +21,10 @@ import { Loader2, Sparkles } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { FormResultDisplay } from './form-result-display';
 import { Badge } from '@/components/ui/badge';
+import { Input } from '../ui/input';
 
 const formSchema = z.object({
-  resume: z.string().min(50, { message: 'Please paste your resume content.' }),
+  resume: z.any().refine(file => file?.length == 1, 'File is required.'),
   jobDescription: z.string().min(50, { message: 'Please paste the job description.' }),
 });
 
@@ -35,27 +36,60 @@ export function JobMatcherForm() {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      resume: '',
+      resume: undefined,
       jobDescription: '',
     },
   });
 
+  const resumeRef = form.register("resume");
+
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true);
     setResult(null);
-    try {
-      const response = await matchJobRoles(values);
-      setResult(response);
-    } catch (error) {
-      toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: 'Failed to calculate fit score. Please try again.',
-      });
-      console.error(error);
-    } finally {
-      setIsLoading(false);
+
+    const file = values.resume[0];
+    const reader = new FileReader();
+
+    reader.onload = async (e) => {
+      const resumeText = e.target?.result as string;
+      if (!resumeText) {
+        toast({
+          variant: 'destructive',
+          title: 'Error',
+          description: 'Could not read the resume file.',
+        });
+        setIsLoading(false);
+        return;
+      }
+
+      try {
+        const response = await matchJobRoles({
+          resume: resumeText,
+          jobDescription: values.jobDescription,
+        });
+        setResult(response);
+      } catch (error) {
+        toast({
+          variant: 'destructive',
+          title: 'Error',
+          description: 'Failed to calculate fit score. Please try again.',
+        });
+        console.error(error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    
+    reader.onerror = () => {
+       toast({
+          variant: 'destructive',
+          title: 'Error',
+          description: 'Failed to read file.',
+        });
+       setIsLoading(false);
     }
+
+    reader.readAsText(file);
   }
 
   return (
@@ -64,7 +98,7 @@ export function JobMatcherForm() {
         <CardHeader>
           <CardTitle>Job Fit Score Calculator</CardTitle>
           <CardDescription>
-            Paste your resume and a job description to see how well you match.
+            Upload your resume and a job description to see how well you match.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -77,8 +111,9 @@ export function JobMatcherForm() {
                   <FormItem>
                     <FormLabel>Your Resume</FormLabel>
                     <FormControl>
-                      <Textarea placeholder="Paste your full resume text here..." {...field} rows={10} />
+                      <Input type="file" {...resumeRef} />
                     </FormControl>
+                     <FormDescription>Upload your resume file (e.g., .txt).</FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}
