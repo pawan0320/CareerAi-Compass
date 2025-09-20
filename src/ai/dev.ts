@@ -9,3 +9,4 @@ import '@/ai/flows/generate-job-role-preview.ts';
 import '@/ai/flows/match-job-roles.ts';
 import '@/ai/flows/summarize-job-postings.ts';
 import '@/ai/flows/get-academic-advice.ts';
+import '@/ai/flows/submit-project.ts';
